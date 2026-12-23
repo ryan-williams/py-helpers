@@ -227,7 +227,6 @@ export -f conda_search_conda_forge
 defn cdscf conda_search_conda_forge
 defn cdscfi conda_search_conda_forge --info
 
-defn cdf conda_deps_filter.py -f
 defn cdfh conda_deps_filter.py -h -f
 
 defn ccn conda create -n
