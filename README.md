@@ -1,5 +1,5 @@
 # python helpers
-Scripts/Aliases for python, [pyenv], virtualenvs, and Jupyter.
+Scripts/Aliases for python, [uv], virtualenvs, and Jupyter.
 
 I use this repo as a submodule of [runsascoded/.rc] (loaded [here][load]). It's also mirrored [on GitLab][gl].
 
@@ -13,11 +13,6 @@ It can be installed standalone like:
 Then various helpers will be available, e.g.:
 
 ```bash
-# Install pyenv, and required Python dependencies for the current OS
-install_pyenv
-# Same as above, but also installs the given Python version, and sets it as "global"
-install_pyenv 3.12.7
-
 # Install miniconda, and configure the libmamba solver
 install_conda
 
@@ -29,7 +24,7 @@ pci os path  # check import: verify `from os import path` works
 
 ## Python Virtual Environment Management
 
-All venvs use versioned naming (`.venv3.12.7`) with `.venv` as a symlink for compatibility.
+Venvs live in versioned subdirectories (e.g. `.venv/3.12.7/`); `.venv/{bin,lib,include,pyvenv.cfg}` are symlinks to the active one, so tools that expect a plain `.venv` still work.
 
 ### Quick Start
 
@@ -43,7 +38,7 @@ source $HOME/.rc/py/venv-path-init.sh
 Then just create venvs and they'll be used automatically:
 ```bash
 vc 3.12                # Create Python 3.12 venv
-vsw 3.12               # Switch to it (creates .venv symlink)
+vsw 3.12               # Switch to it (updates .venv/ symlinks)
 # Now .venv/bin is automatically in PATH when you're in this directory
 ```
 
@@ -74,16 +69,16 @@ va 3.12                # Activate Python 3.12 (create if needed)
 
 ### Version Switching
 
-To switch Python versions, change the symlink:
+To switch Python versions, update the symlinks:
 ```bash
-vsw 3.12   # Changes .venv symlink to Python 3.12
+vsw 3.12   # Points .venv/{bin,lib,…} at the Python 3.12 venv
 ```
 
 If using direnv, it will auto-activate the new version when you re-enter the directory.
 
 See [`example.dockerfile`] for an example installing and using in an Ubuntu image.
 
-[pyenv]: https://github.com/pyenv/pyenv
+[uv]: https://docs.astral.sh/uv/
 [runsascoded/.rc]: https://github.com/runsascoded/.rc
 [load]: https://github.com/runsascoded/.rc/blob/fe648a5f4a1f259593168f68f690c114a652d492/.rc#L114
 [gl]: https://gitlab.com/runsascoded/rc/py
